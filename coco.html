@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chocolate Day for Annet</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #4a2c2a 0%, #2c1a1a 100%);
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .chocolate-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .chocolate-icon {
+            font-size: 2.5rem;
+            color: #8B4513;
+            margin: 0 15px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            color: #ffcccb;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: #D2691E;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #f5deb3;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Heartbeat Animation */
+        .heartbeat {
+            animation: heartbeat 1.5s ease-in-out infinite both;
+            color: #e74c3c;
+            font-size: 3rem;
+            margin: 20px 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            50% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Main Content */
+        .main-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .message-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .message-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #f5deb3;
+            text-align: center;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .highlight {
+            color: #ffcccb;
+            font-weight: 600;
+        }
+
+        /* Chocolate Types */
+        .chocolate-types {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .chocolate-type {
+            background: rgba(139, 69, 19, 0.8);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .chocolate-type i {
+            margin-right: 10px;
+        }
+
+        /* Countdown Timer */
+        .countdown {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+        }
+
+        .countdown-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            color: #f5deb3;
+        }
+
+        .countdown-subtitle {
+            font-size: 1.2rem;
+            color: #ffcccb;
+            margin-bottom: 10px;
+        }
+
+        .countdown-date {
+            font-size: 1.3rem;
+            color: #f5deb3;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .time-unit {
+            background: rgba(210, 105, 30, 0.8);
+            border-radius: 10px;
+            padding: 15px;
+            min-width: 100px;
+        }
+
+        .time-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .time-label {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Special Message for Countdown */
+        .special-message {
+            font-style: italic;
+            margin-top: 20px;
+            color: #ffcccb;
+            font-size: 1.1rem;
+        }
+
+        /* Photo Gallery */
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .photo-item {
+            border-radius: 15px;
+            overflow: hidden;
+            height: 250px;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .photo-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .photo-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 10px;
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+        }
+
+        /* Personal Message */
+        .personal-message {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffcccb;
+            margin-top: 20px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-heart {
+            color: #e74c3c;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 3rem;
+            }
+            
+            .chocolate-icon {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .time-unit {
+                min-width: 80px;
+            }
+            
+            .time-value {
+                font-size: 2rem;
+            }
+            
+            .countdown-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .card-title {
+                font-size: 2rem;
+            }
+            
+            .chocolate-type {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .timer {
+                gap: 10px;
+            }
+            
+            .time-unit {
+                min-width: 70px;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="chocolate-header">
+                <i class="chocolate-icon fas fa-candy-cane"></i>
+                <i class="chocolate-icon fas fa-heart heartbeat"></i>
+                <i class="chocolate-icon fas fa-cookie-bite"></i>
+            </div>
+            
+            <h1>Happy Chocolate Day, <span>Annet</span>!</h1>
+            <p class="subtitle">Just like chocolate makes everything better, you make my life sweeter and more beautiful. Here's a special digital gift for the sweetest person I know.</p>
+            
+            <div class="heartbeat">
+                <i class="fas fa-heart"></i>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="message-card">
+                <h2 class="card-title">My Sweet Message</h2>
+                <p class="message">My dearest <span class="highlight">Annet</span>, on this Chocolate Day, I want to tell you that you are the sweetest thing that has ever happened to me. Just like chocolate brightens up any day, your smile brightens up my life.</p>
+                <p class="message">You are my favorite flavor, my guilty pleasure, and my sweetest addiction. I promise to always be there for you, through bitter and sweet moments, just like dark and milk chocolate complement each other.</p>
+            </div>
+            
+            <div class="message-card">
+                <h2 class="card-title">Our Chocolate Journey</h2>
+                <p class="message">Remember our first date when we shared that chocolate fondue? Or that time we tried making chocolate cookies together and ended up with a messy kitchen but so much laughter?</p>
+                <p class="message">Every moment with you is like a piece of fine chocolate - rich, memorable, and leaving me wanting more. I look forward to creating many more sweet memories with you, my love.</p>
+                
+                <div class="chocolate-types">
+                    <div class="chocolate-type"><i class="fas fa-heart"></i> Milk Chocolate</div>
+                    <div class="chocolate-type"><i class="fas fa-star"></i> Dark Chocolate</div>
+                    <div class="chocolate-type"><i class="fas fa-gem"></i> White Chocolate</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown">
+            <h2 class="countdown-title">Counting Down to Our Special Moment</h2>
+            <p class="countdown-subtitle">Time until our special Chocolate Day celebration:</p>
+            <p class="countdown-date">February 16, 7:00 AM</p>
+            <div class="timer">
+                <div class="time-unit">
+                    <div class="time-value" id="days">00</div>
+                    <div class="time-label">Days</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="hours">00</div>
+                    <div class="time-label">Hours</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="minutes">00</div>
+                    <div class="time-label">Minutes</div>
+                </div>
+                <div class="time-unit">
+                    <div class="time-value" id="seconds">00</div>
+                    <div class="time-label">Seconds</div>
+                </div>
+            </div>
+            <p class="special-message">I can't wait to see you and share our special chocolate surprise!</p>
+        </div>
+
+        <!-- Photo Gallery -->
+        <div class="photo-gallery">
+            <div class="photo-item">
+                <img src="photo_2025-08-18_20-12-44.jpg" alt="Chocolate Hearts">
+                <div class="photo-caption">Sweet Hearts</div>
+            </div>
+            <div class="photo-item">
+                <img src="photo_2025-09-06_17-45-14.jpg" alt="Chocolate Gift">
+                <div class="photo-caption">Sweet Surprises</div>
+            </div>
+            <div class="photo-item">
+                <img src="photo_2026-01-02_22-13-15.jpg" alt="Chocolate Strawberries">
+                <div class="photo-caption">Chocolate Dreams</div>
+            </div>
+            <div class="photo-item">
+                <img src="photo_2026-01-02_22-13-18.jpg" alt="Romantic Chocolate">
+                <div class="photo-caption">Sweet Love</div>
+            </div>
+        </div>
+
+        <!-- Personal Message -->
+        <div class="personal-message">
+            <h2 class="card-title">To My Chocolate Queen</h2>
+            <p class="message">Annet, you are more precious to me than the rarest cocoa bean. Your love is sweeter than the finest Swiss chocolate. I'm so grateful to have you in my life.</p>
+            <p class="message">This Chocolate Day, I promise to always be the wrapper that protects you, the sweetness that complements you, and the person who cherishes you forever.</p>
+            <p class="message">I love you more than chocolate, and that's saying a lot!</p>
+            
+            <div class="signature">Forever yours,<br>Your Chocolate Admirer</div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Made with <i class="footer-heart fas fa-heart"></i> for Annet on Chocolate Day 2026</p>
+            <p>Just like chocolate, my love for you melts my heart</p>
+        </footer>
+    </div>
+
+    <script>
+        // Countdown Timer to February 16, 7:00 AM
+        function updateCountdown() {
+            // Set the target date: February 16 at 7:00 AM
+            const targetDate = new Date();
+            
+            // If we're already past February 16 this year, set it for next year
+            const now = new Date();
+            let targetYear = now.getFullYear();
+            
+            // Check if February 16 has already passed this year
+            if (now.getMonth() > 1 || (now.getMonth() === 1 && now.getDate() > 16)) {
+                targetYear = now.getFullYear() + 1;
+            }
+            
+            // Set to February 16, 7:00 AM of the target year
+            const countdownDate = new Date(targetYear, 1, 16, 7, 0, 0, 0); // Month is 0-indexed (1 = February)
+            
+            const timeRemaining = countdownDate.getTime() - now.getTime();
+            
+            // If the countdown has reached zero or negative, show "It's Time!"
+            if (timeRemaining <= 0) {
+                document.getElementById('days').innerText = "00";
+                document.getElementById('hours').innerText = "00";
+                document.getElementById('minutes').innerText = "00";
+                document.getElementById('seconds').innerText = "00";
+                
+                // Update the countdown title to show it's time
+                document.querySelector('.countdown-title').innerText = "It's Time! 🎉";
+                document.querySelector('.countdown-subtitle').innerText = "Our special Chocolate Day celebration is here!";
+                document.querySelector('.special-message').innerText = "Happy Chocolate Day, my love! Time for our sweet celebration!";
+                return;
+            }
+            
+            const days = Math.floor(timeRemaining / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeRemaining % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeRemaining % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeRemaining % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').innerText = days.toString().padStart(2, '0');
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown every second
+        setInterval(updateCountdown, 1000);
+        updateCountdown(); // Initial call
+        
+        // Floating chocolate animation
+        document.querySelectorAll('.chocolate-icon').forEach((icon, index) => {
+            icon.style.animationDelay = `${index * 0.5}s`;
+        });
+        
+        // Add some interactive effects
+        document.querySelectorAll('.message-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 15px 40px rgba(0, 0, 0, 0.4)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.3)';
+            });
+        });
+        
+        // Add a sweet message when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                alert("Welcome to your Chocolate Day surprise, Annet! 🍫❤️\n\nI'm counting down the moments until we celebrate together on February 16!");
+            }, 500);
+        });
+        
+        // Add confetti effect when countdown reaches zero
+        function createConfetti() {
+            const confettiCount = 100;
+            const container = document.querySelector('.countdown');
+            
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = '🍫';
+                confetti.style.position = 'absolute';
+                confetti.style.fontSize = Math.random() * 20 + 10 + 'px';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.opacity = '0.8';
+                confetti.style.zIndex = '9999';
+                confetti.style.animation = `fall ${Math.random() * 3 + 2}s linear forwards`;
+                
+                // Add animation for falling
+                const style = document.createElement('style');
+                style.innerHTML = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(100vh) rotate(${Math.random() * 360}deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+                
+                container.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+        
+        // Check if it's February 16, 7:00 AM and trigger confetti
+        function checkForCelebration() {
+            const now = new Date();
+            if (now.getMonth() === 1 && now.getDate() === 16 && now.getHours() === 7) {
+                createConfetti();
+                // Play confetti every 10 seconds for a minute
+                const confettiInterval = setInterval(createConfetti, 10000);
+                setTimeout(() => clearInterval(confettiInterval), 60000);
+            }
+        }
+        
+        // Check every minute if it's celebration time
+        setInterval(checkForCelebration, 60000);
+        checkForCelebration();
+    </script>
+</body>
+</html>
